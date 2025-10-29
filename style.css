@@ -1,0 +1,924 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Open+Sans:wght@400;500&family=Nunito+Sans:wght@600&display=swap');
+
+/* ============ GLOBAL STYLES ============ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #f8f9fa;
+  color: #1a1a1a;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ============ NAVBAR STYLING ============ */  
+nav {
+  width: 100%;
+  background-color: #1b7954;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 5%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  z-index: 1001;
+}
+
+.navLogo {
+  height: 100px; /* larger logo */
+  width: auto; /* keep proportions */
+  object-fit: contain;
+}
+
+nav {
+  align-items: center;
+  height: auto; /* ensures nav doesn't stretch */
+  overflow: hidden; /* prevents logo overflow */
+}
+
+.nav-links {
+  display: flex;
+}
+
+.nav-links ul {
+  list-style: none;
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+nav li {
+  display: inline-block;
+}
+
+nav a {
+  text-decoration: none;
+  color: #ffffff;
+  font-family: 'Open Sans', sans-serif;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+nav a::after {
+  content: '';
+  display: block;
+  width: 0%;
+  height: 2px;
+  background: #ffffff;
+  transition: width 0.3s;
+  margin-top: 3px;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* Mobile Menu Toggle Button */
+.mobile-menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
+  padding: 5px;
+}
+
+.mobile-menu-toggle span {
+  width: 28px;
+  height: 3px;
+  background-color: #fff;
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+
+.mobile-menu-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(8px, 8px);
+}
+
+.mobile-menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* ============ HERO SECTION ============ */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f9f9f9;
+  padding: 0 5%; /* changed from 4rem 5% to remove top padding */
+  min-height: 90vh;
+}
+
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  width: 100%;
+  gap: 3rem;
+}
+
+.text-content {
+  flex: 1;
+}
+
+.text-content h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 4.5rem;
+  line-height: 1.1;
+  color: #2e8b57;
+}
+
+.text-content h1 span {
+  font-family: 'Orbitron', sans-serif;
+  display: block;
+  color: #204e37;
+  font-weight: 700;
+  font-size: 8rem;
+  line-height: 1;
+}
+
+.tagline {
+  font-family: 'Open Sans', sans-serif;
+  margin: 1.2rem 0 2rem;
+  font-size: 1.2rem;
+  color: #444;
+  line-height: 1.6;
+}
+
+.btn-get-started {
+  font-family: 'Nunito Sans', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #2e8b57;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.9rem 1.6rem;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+}
+
+.btn-get-started:hover {
+  background-color: #256b45;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(46, 139, 87, 0.3);
+}
+
+.image-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.image-content img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+}
+
+.subtext {
+  text-align: center;
+  margin-top: 2.5rem;
+  font-style: italic;
+  color: #333;
+  font-size: 1.2rem;
+  max-width: 800px;
+}
+
+/* ============ FEATURES SECTION ============ */
+.features-section {
+  text-align: center;
+  padding: 60px 5%;
+  background-color: #f9f9f9;
+}
+
+.features-section h2 {
+  font-family: "Orbitron", sans-serif;
+  font-size: 3.2rem;
+  color: #0b6543;
+  margin-bottom: 40px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  justify-items: center;
+  align-items: start;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.feature-box,
+.feature-box2 {
+  background-color: #fff;
+  border-radius: 20px;
+  padding: 30px 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+}
+
+.feature-box:hover,
+.feature-box2:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+.feature-box img {
+  width: 110px;
+  height: auto;
+  margin-bottom: 20px;
+  transition: transform 0.3s ease;
+}
+
+.feature-box2 img {
+  width: 190px;
+  height: auto;
+  margin-bottom: 20px;
+  transition: transform 0.3s ease;
+}
+
+.feature-box img:hover,
+.feature-box2 img:hover {
+  transform: scale(1.1);
+}
+
+.feature-box h4,
+.feature-box2 h4 {
+  font-family: "Open Sans", sans-serif;
+  font-size: 1.2rem;
+  color: #0b6543;
+  margin-bottom: 10px;
+}
+
+.feature-box p,
+.feature-box2 p {
+  font-family: "Nunito Sans", sans-serif;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+/* ============ TRUCK ROUTES SECTION ============ */
+.truck-routes {
+  padding: 5rem 5%;
+  background-color: #f3f8f5;
+  text-align: center;
+}
+
+.truck-routes .map-container {
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  padding: 2.5rem;
+  max-width: 1000px;
+  margin: 0 auto 3rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.truck-routes .map-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.truck-routes h2 {
+  font-family: 'Orbitron', sans-serif;
+  color: #2e8b57;
+  font-size: 3.2rem;
+  margin-bottom: 1rem;
+}
+
+.map-description {
+  color: #333;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+#map {
+  height: 500px;
+  width: 100%;
+  border-radius: 15px;
+  border: 3px solid #2e8b57;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1rem;
+  touch-action: pan-x pan-y;
+}
+
+/* Map Legend */
+.map-legend {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  font-family: 'Nunito Sans', sans-serif;
+  color: #333;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.legend-icon {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.legend-icon.active {
+  background-color: #2e8b57;
+}
+
+.legend-icon.idle {
+  background-color: #ccc;
+}
+
+/* How It Works Section */
+.how-it-works {
+  margin-top: 3rem;
+}
+
+.how-it-works h3 {
+  color: #2e8b57;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  margin-bottom: 1.2rem;
+}
+
+.how-it-works img {
+  display: block;
+  margin: 40px auto;
+  width: 100%;
+  max-width: 800px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* ============ ABOUT US SECTION ============ */
+.about-us {
+  padding: 4rem 5%;
+  background-color: #ffffff;
+  text-align: center;
+}
+
+.about-us .about-box {
+  background-color: #2e8b57;
+  border-radius: 20px;
+  padding: 3rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.about-us h2 {
+  color: #ffffff;
+  margin-bottom: 1.5rem;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3.2rem;
+}
+
+.about-us-content p {
+  max-width: 800px;
+  margin: 0 auto 3rem;
+  color: #f9f9f9;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.about-us-pictures {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.about-us-pictures div {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 15px;
+  width: 220px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  text-align: center;
+}
+
+.about-us-pictures div:hover {
+  transform: translateY(-5px);
+}
+
+.about-us-pictures img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #2e8b57;
+  margin-bottom: 0.8rem;
+}
+
+.about-us-pictures h4 {
+  color: #0b6543;
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.about-us-pictures p {
+  color: #333;
+  font-size: 0.9rem;
+  font-family: 'Nunito Sans', sans-serif;
+}
+
+/* ============ CONTACT SECTION ============ */
+.contact {
+  text-align: center;
+  padding: 70px 5%;
+  background-color: #f4f7f6;
+}
+
+.contact h2 {
+  font-family: "Orbitron", sans-serif;
+  font-size: 3rem;
+  color: #0b6543;
+  margin-bottom: 15px;
+}
+
+.contact p {
+  font-family: "Nunito Sans", sans-serif;
+  color: #333;
+  margin-bottom: 40px;
+  font-size: 1.1rem;
+}
+
+.contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: left;
+  background: #fff;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  font-family: "Open Sans", sans-serif;
+  color: #0b6543;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.input-group input,
+.input-group textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  font-family: "Nunito Sans", sans-serif;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+  border-color: #0b6543;
+}
+
+.input-group textarea {
+  height: 120px;
+  resize: vertical;
+}
+
+.btn-send {
+  display: inline-block;
+  background-color: #0b6543;
+  color: #fff;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: "Nunito Sans", sans-serif;
+  font-size: 1.1rem;
+  transition: background 0.3s ease, transform 0.2s ease;
+  width: 100%;
+}
+
+.btn-send:hover {
+  background-color: #0e7b55;
+  transform: translateY(-2px);
+}
+
+/* ============ FOOTER ============ */
+footer {
+  background-color: #002214;
+  color: #fff;
+  text-align: center;
+  padding: 2rem 5%;
+}
+
+footer p {
+  font-size: 0.9rem;
+}
+
+/* ============ MOBILE RESPONSIVE DESIGN ============ */
+
+/* Tablet devices (768px and below) */
+@media (max-width: 768px) {
+  /* Navigation */
+  .mobile-menu-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background-color: #1f9d6a;
+    padding: 80px 20px 20px;
+    transition: right 0.3s ease;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .nav-links ul {
+    flex-direction: column;
+    gap: 2rem;
+    align-items: flex-start;
+  }
+
+  .navLogo {
+    height: 50px;
+  }
+
+  /* Hero Section */
+  .hero {
+    padding: 3rem 5%;
+    min-height: auto;
+  }
+
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .text-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .text-content h1 span {
+    font-size: 4rem;
+  }
+
+  .tagline {
+    font-size: 1rem;
+  }
+
+  .image-content img {
+    max-width: 350px;
+  }
+
+  .subtext {
+    font-size: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  /* Features Section */
+  .features-section h2 {
+    font-size: 2.2rem;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  /* Map Section */
+  .truck-routes h2 {
+    font-size: 2.2rem;
+  }
+
+  .truck-routes .map-container {
+    padding: 1.5rem;
+  }
+
+  #map {
+    height: 350px;
+  }
+
+  .map-description {
+    font-size: 1rem;
+  }
+
+  .how-it-works h3 {
+    font-size: 1.5rem;
+  }
+
+  /* About Section */
+  .about-us h2 {
+    font-size: 2.2rem;
+  }
+
+  .about-us .about-box {
+    padding: 2rem 1.5rem;
+  }
+
+  .about-us-content p {
+    font-size: 1rem;
+  }
+
+  .about-us-pictures {
+    gap: 1.5rem;
+  }
+
+  .about-us-pictures div {
+    width: 100%;
+    max-width: 250px;
+  }
+
+  /* Contact Section */
+  .contact h2 {
+    font-size: 2.2rem;
+  }
+
+  .contact-form {
+    padding: 25px;
+  }
+}
+
+/* Small mobile devices (480px and below) */
+@media (max-width: 480px) {
+  nav {
+    padding: 0.8rem 3%;
+  }
+
+  .navLogo {
+    height: 40px;
+  }
+
+  .hero {
+    padding: 2rem 3%;
+  }
+
+  .text-content h1 {
+    font-size: 2rem;
+  }
+
+  .text-content h1 span {
+    font-size: 3rem;
+  }
+
+  .tagline {
+    font-size: 0.9rem;
+    margin: 1rem 0 1.5rem;
+  }
+
+  .btn-get-started {
+    padding: 0.7rem 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  .image-content img {
+    max-width: 280px;
+  }
+
+  .subtext {
+    font-size: 0.9rem;
+  }
+
+  .features-section {
+    padding: 40px 3%;
+  }
+
+  .features-section h2 {
+    font-size: 1.8rem;
+  }
+
+  .feature-box,
+  .feature-box2 {
+    padding: 20px 15px;
+  }
+
+  .feature-box img {
+    width: 80px;
+  }
+
+  .feature-box2 img {
+    width: 140px;
+  }
+
+  .truck-routes {
+    padding: 3rem 3%;
+  }
+
+  .truck-routes h2 {
+    font-size: 1.8rem;
+  }
+
+  .truck-routes .map-container {
+    padding: 1rem;
+  }
+
+  #map {
+    height: 300px;
+    border-width: 2px;
+  }
+
+  .about-us {
+    padding: 3rem 3%;
+  }
+
+  .about-us h2 {
+    font-size: 1.8rem;
+  }
+
+  .about-us .about-box {
+    padding: 1.5rem 1rem;
+  }
+
+  .about-us-pictures img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .contact {
+    padding: 50px 3%;
+  }
+
+  .contact h2 {
+    font-size: 1.8rem;
+  }
+
+  .contact p {
+    font-size: 0.95rem;
+  }
+
+  .contact-form {
+    padding: 20px;
+  }
+
+  .input-group input,
+  .input-group textarea {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+
+  .btn-send {
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
+
+  .map-legend {
+    gap: 1rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Landscape orientation adjustments for mobile */
+@media (max-width: 900px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding: 2rem 5%;
+  }
+
+  .hero-content {
+    gap: 2rem;
+  }
+
+  .text-content h1 {
+    font-size: 2rem;
+  }
+
+  .text-content h1 span {
+    font-size: 3.5rem;
+  }
+
+  .image-content img {
+    max-width: 300px;
+  }
+
+  #map {
+    height: 400px;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 320px) {
+  .navLogo {
+    height: 35px;
+  }
+
+  .text-content h1 {
+    font-size: 1.8rem;
+  }
+
+  .text-content h1 span {
+    font-size: 2.5rem;
+  }
+
+  .features-section h2,
+  .truck-routes h2,
+  .about-us h2,
+  .contact h2 {
+    font-size: 1.6rem;
+  }
+
+  .feature-box img {
+    width: 70px;
+  }
+
+  .feature-box2 img {
+    width: 120px;
+  }
+
+  #map {
+    height: 250px;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  /* Larger touch targets */
+  nav a {
+    padding: 10px 5px;
+  }
+
+  .btn-get-started,
+  .btn-send {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+
+  /* Remove hover effects on touch devices */
+  .feature-box:hover,
+  .feature-box2:hover,
+  .about-us-pictures div:hover {
+    transform: none;
+  }
+
+  /* Enhance tap feedback */
+  .btn-get-started:active,
+  .btn-send:active {
+    transform: scale(0.98);
+  }
+
+  /* Improve map touch handling */
+  #map {
+    touch-action: pan-x pan-y;
+  }
+}
+
+/* Print styles */
+@media print {
+  nav,
+  footer,
+  .contact-form,
+  .btn-get-started {
+    display: none;
+  }
+
+  body {
+    background: white;
+  }
+
+  .hero,
+  .features-section,
+  .truck-routes,
+  .about-us {
+    page-break-inside: avoid;
+  }
+}

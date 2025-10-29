@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <link rel="stylesheet" href="style.css">
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+  <title>GPS Trucking</title>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="logo">
+      <img class="navLogo" src="images/gps-footer-logo.png" alt="GPS Trucking Logo">
+    </div>
+    
+    <!-- Mobile Menu Toggle Button -->
+    <button class="mobile-menu-toggle" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    
+    <div class="nav-links">
+      <ul>
+        <li><a href="hero-section.html">Home</a></li>
+        <li><a href="#features-section">Features</a></li>
+        <li><a href="#about-us">About</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <div class="text-content">
+        <h1><span>GPS</span> Trucking</h1>
+        <p class="tagline">Efficient Waste Collection<br>Through Smart GPS Technology</p>
+        <a href="#features-section" class="btn-get-started">
+          Get Started <span>↗</span>
+        </a>
+      </div>
+      <div class="image-content">
+        <img src="images/Truck-Image-Hero-Section-Cutout.jpg" alt="Truck GPS Illustration">
+      </div>
+    </div>
+    <p class="subtext">
+      Monitor, track, and optimize garbage collection routes using IoT and GPS integration
+    </p>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features-section" class="features-section">
+    <h2>FEATURES</h2>
+    <div class="features-grid">
+      <div class="feature-box">
+        <img src="images/real-time-logo.png" alt="Real-Time Tracking Icon">
+        <h4>Real-Time Tracking</h4>
+        <p><em>Stay updated as every truck moves on the map in real time, ensuring no route is missed.</em></p>
+      </div>
+
+      <div class="feature-box2">
+        <img src="images/schedule-logo.png" alt="Automated Scheduling Icon">
+        <h4>Automated Scheduling</h4>
+        <p><em>Automatically plan and optimize routes for faster, more efficient garbage collection.</em></p>
+      </div>
+
+      <div class="feature-box">
+        <img src="images/IoT-icon.png" alt="Internet of Things Integration Icon">
+        <h4>Internet of Things Integration</h4>
+        <p><em>Experience seamless connectivity with smart sensors that track performance and activity.</em></p>
+      </div>
+
+      <div class="feature-box">
+        <img src="images/report-icon.png" alt="Report Generation Icon">
+        <h4>Report Generation</h4>
+        <p><em>Access detailed analytics and export data to improve route efficiency and decision-making.</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Section -->
+  <section id="truck-routes" class="truck-routes">
+    <div class="map-container">
+      <h2>Truck Routes</h2>
+      <p class="map-description">
+        View real-time truck locations and monitor routes as they move throughout the city using smart GPS tracking.
+      </p>
+
+      <!-- Real-Time Map -->
+      <div id="map"></div>
+
+      <div class="map-legend">
+        <div><span class="legend-icon active"></span> Active Truck</div>
+        <div><span class="legend-icon idle"></span> Idle Truck</div>
+      </div>
+    </div>
+
+    <div class="how-it-works">
+      <h3>How It Works:</h3>
+      <img src="images/how-it-works.png" alt="How it Works Diagram">
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about-us" class="about-us">
+    <div class="about-box">
+      <h2>About Us</h2>
+      <div class="about-us-content">
+        <p>
+          We are students from Batangas State University - JPLPC Malvar Campus, pursuing Bachelor of Science in Information Technology - Major in Network Technology, 
+          dedicated to advancing our knowledge in network systems, IoT integration, and emerging technological developments to design and develop innovative and 
+          efficient digital solutions.
+        </p>
+      </div>
+
+      <div class="about-us-pictures">
+        <div class="UI-picture">
+          <img src="images/profile-icon.png" alt="UI/UX Designer Picture">
+          <h4>UI/UX Designer & Developer</h4>
+          <p>Designing intuitive user interfaces</p>
+        </div>
+
+        <div class="Designer-picture">
+          <img src="images/profile-icon.png" alt="Designer Picture">
+          <h4>UI/UX Designer</h4>
+          <p>Creating user-centered designs</p>
+        </div>
+
+        <div class="Frontend-picture">
+          <img src="images/profile-icon.png" alt="Front-end Developer Picture">
+          <h4>Front-end Developer</h4>
+          <p>Building responsive web experiences</p>
+        </div>
+
+        <div class="Back-end-picture">
+          <img src="images/profile-icon.png" alt="Back-end Developer Picture">
+          <h4>Back-end Developer</h4>
+          <p>Managing logics and database systems</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p>Get in touch with our team to learn more about GPS Trucking System.</p>
+
+    <form class="contact-form" action="#" method="post">
+      <div class="input-group">
+        <label for="email">Your Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="input-group">
+        <label for="message">Your Message</label>
+        <textarea id="message" name="message" placeholder="Write your message..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn-send">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Ⓒ 2025 GPS Trucking System. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    mobileMenuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      mobileMenuToggle.classList.toggle('active');
+    });
+
+    // Close menu when clicking on a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        mobileMenuToggle.classList.remove('active');
+      });
+    });
+
+    // Initialize map centered at Malvar, Batangas
+    var map = L.map('map', {
+      center: [14.042, 121.158],
+      zoom: 14,
+      zoomControl: true,
+      dragging: true,
+      touchZoom: true,
+      scrollWheelZoom: false,
+      doubleClickZoom: true,
+      tap: true
+    });
+
+    // Add OpenStreetMap tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Example truck marker (starting in Malvar)
+    var truckMarker = L.marker([14.042, 121.158]).addTo(map);
+    truckMarker.bindPopup("<b>Truck 1</b><br>Currently Active.");
+
+    // Simulate movement around Malvar
+    setInterval(() => {
+      let lat = 14.042 + (Math.random() - 0.5) * 0.01;
+      let lon = 121.158 + (Math.random() - 0.5) * 0.01;
+      truckMarker.setLatLng([lat, lon]);
+    }, 3000);
+
+    // Invalidate map size on window resize (important for mobile)
+    window.addEventListener('resize', () => {
+      map.invalidateSize();
+    });
+  </script>
+</body>
+</html>
